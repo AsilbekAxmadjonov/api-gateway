@@ -1,0 +1,29 @@
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: workload-service
+              uri: lb://WORKLOAD-SERVICE
+              predicates:
+                - Path=/api/v1/workloads/**
+
+            - id: spring-core-epam
+              uri: lb://SPRING-CORE-EPAM
+              predicates:
+                - Path=/api/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    hostname: api-gateway
